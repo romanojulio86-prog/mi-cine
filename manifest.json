@@ -1,1 +1,25 @@
-{"name":"Mi Cine","short_name":"Mi Cine","start_url":"./","display":"standalone","background_color":"#101116","theme_color":"#101116","description":"Catálogo de entretenimiento"}
+{
+  "name": "Mi Cine",
+  "short_name": "Mi Cine",
+  "description": "Tu espacio de películas y series",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,11 +1,66 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101116"><link rel="manifest" href="manifest.json"><title>Mi Cine</title><style>
-*{box-sizing:border-box}body{margin:0;background:#101116;color:white;font-family:Arial,sans-serif}header{padding:22px;background:#181a21;border-bottom:1px solid #333}.logo{font-size:28px;font-weight:900;color:#d5a83d}main{max-width:700px;margin:auto;padding:20px}.card{background:#1c1e26;padding:18px;border-radius:14px;margin:14px 0}input{display:block;width:100%;padding:14px;margin:10px 0;background:#292c36;color:white;border:1px solid #555;border-radius:8px;font-size:16px}button{padding:13px 18px;background:#d5a83d;color:#111;border:0;border-radius:8px;font-weight:bold}.muted{color:#b5b7c0;font-size:13px}.movie{display:flex;align-items:center;gap:15px}.poster{width:70px;height:90px;background:#383c48;border-radius:8px;display:grid;place-items:center;color:#d5a83d;font-size:24px}.tag{color:#d5a83d;font-size:13px}.hidden{display:none}
-</style></head><body><header><div class="logo">MI CINE</div></header><main>
-<section id="login" class="card"><h2>Bienvenido</h2><p class="muted">Ingresá con tu cuenta para acceder al catálogo.</p><input id="user" placeholder="Usuario"><input id="pass" type="password" placeholder="Contraseña"><button id="enter">INGRESAR</button><p class="muted">Prototipo: el acceso todavía no valida cuentas reales.</p></section>
-<section id="catalog" class="hidden"><h2>Descubrí tu próxima película</h2><p class="muted">Catálogo de demostración</p>
-<div class="card movie" data-title="Película de ejemplo 1"><div class="poster">▶</div><div><b>Película de ejemplo 1</b><p class="tag">Acción</p><span class="muted">Abrir ficha</span></div></div>
-<div class="card movie" data-title="Película de ejemplo 2"><div class="poster">▶</div><div><b>Película de ejemplo 2</b><p class="tag">Comedia</p><span class="muted">Abrir ficha</span></div></div></section>
-<section id="detail" class="card hidden"><button id="back">← Volver</button><h2 id="title"></h2><p class="muted">La reproducción se conectará con una fuente autorizada en una próxima etapa.</p></section></main>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Mi Cine: tu espacio de películas y series.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Mi Cine</title>
+<style>
+:root{--gold:#e6ad32;--bg:#080808;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;position:sticky;top:0;background:#080808f2;z-index:5;border-bottom:1px solid #242424}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:1px}.brand img{width:38px;height:38px;object-fit:cover;border-radius:9px}.brand span{color:var(--gold)}
+.actions{display:flex;gap:14px;align-items:center}.iconbtn{background:none;border:0;color:white;font-size:21px;padding:5px}
+nav{display:flex;gap:18px;padding:12px 16px;overflow:auto;white-space:nowrap;background:#0b0b0b}nav a{color:#ddd;text-decoration:none;font-size:13px}nav a.active{color:var(--gold);font-weight:bold}
+.hero{min-height:370px;padding:34px 20px 26px;display:flex;align-items:end;background:linear-gradient(0deg,#080808 0%,#080808bd 38%,#08080812 100%),radial-gradient(ellipse at 70% 25%,#805318 0%,#33200b 28%,#101010 68%);position:relative;overflow:hidden}
+.hero:before{content:"MI CINE";position:absolute;right:-10px;top:35px;font-size:clamp(55px,18vw,130px);font-weight:900;color:#ffffff0a;letter-spacing:-5px}
+.heroContent{position:relative;max-width:520px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:bold}.hero h1{font-size:36px;line-height:1.05;margin:10px 0}.hero p{font-size:14px;line-height:1.5;color:#ddd;max-width:430px}.buttons{display:flex;gap:10px;margin-top:18px}.btn{border:0;border-radius:5px;padding:12px 17px;font-weight:bold;font-size:13px}.primary{background:var(--gold);color:#171008}.secondary{background:#ffffff20;color:#fff;border:1px solid #ffffff35}
+main{padding:8px 0 82px}.section{margin:18px 0 25px}.section h2{font-size:18px;margin:0 16px 12px}.rail{display:flex;gap:11px;overflow-x:auto;padding:0 16px 8px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.poster{flex:0 0 128px;height:184px;border-radius:7px;overflow:hidden;position:relative;background:linear-gradient(145deg,#51330d,#171717 65%);border:1px solid #292929;display:flex;align-items:end;padding:10px}.poster:nth-child(3n+2){background:linear-gradient(145deg,#183d4d,#151515 70%)}.poster:nth-child(3n){background:linear-gradient(145deg,#4b1c26,#151515 70%)}.poster strong{font-size:13px;line-height:1.2;text-shadow:0 2px 5px #000}.tag{position:absolute;top:8px;left:8px;background:#e6ad32;color:#111;font-size:9px;font-weight:bold;padding:4px 6px;border-radius:3px}
+.searchWrap{padding:12px 16px}.search{width:100%;background:#181818;border:1px solid #333;border-radius:7px;color:white;padding:13px 14px;font-size:14px;outline:none}.chips{display:flex;gap:8px;overflow:auto;padding:0 16px 6px}.chip{border:1px solid #444;background:#171717;color:#ddd;border-radius:20px;padding:8px 13px;white-space:nowrap;font-size:12px}.chip.selected{background:var(--gold);color:#15100a;border-color:var(--gold);font-weight:bold}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#101010f5;border-top:1px solid #292929;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:6}.bottom button{background:none;border:0;color:#bbb;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}.bottom b{font-size:19px;color:var(--gold)}
+.notice{margin:18px 16px;padding:13px;background:#17130b;border:1px solid #574019;border-radius:7px;color:#e8d4a6;font-size:12px;line-height:1.45}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.dialog{background:#171717;border:1px solid #444;border-radius:12px;padding:22px;max-width:360px;width:100%}.dialog h3{margin-top:0}.dialog p{color:#ccc;font-size:13px;line-height:1.5}.dialog button{margin-top:12px}
+footer{text-align:center;color:#777;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="icons/icon-192.png" alt="Logo Mi Cine"><div>MI <span>CINE</span></div></div>
+ <div class="actions"><button class="iconbtn" aria-label="Buscar" onclick="document.getElementById('search').focus()">⌕</button><button class="iconbtn" aria-label="Perfil" onclick="showInfo()">●</button></div>
+</header>
+<nav><a class="active" href="#inicio">Inicio</a><a href="#peliculas">Películas</a><a href="#series">Series</a><a href="#categorias">Categorías</a></nav>
+<section class="hero" id="inicio">
+ <div class="heroContent"><div class="eyebrow">DESTACADO · MI CINE</div><h1>Tu próxima<br>historia empieza aquí.</h1><p>Explorá películas y series desde un solo lugar. Una experiencia de cine, con estilo propio.</p><div class="buttons"><button class="btn primary" onclick="showInfo()">▶ Explorar</button><button class="btn secondary" onclick="showInfo()">＋ Mi lista</button></div></div>
+</section>
+<main>
+ <div class="searchWrap"><input id="search" class="search" placeholder="Buscar películas y series…" oninput="filterTitles(this.value)"></div>
+ <div class="section" id="categorias"><h2>Explorá por categoría</h2><div class="chips"><button class="chip selected" onclick="pick(this,'Todas')">Todas</button><button class="chip" onclick="pick(this,'Acción')">Acción</button><button class="chip" onclick="pick(this,'Comedia')">Comedia</button><button class="chip" onclick="pick(this,'Drama')">Drama</button><button class="chip" onclick="pick(this,'Terror')">Terror</button><button class="chip" onclick="pick(this,'Series')">Series</button></div></div>
+ <div class="section" id="peliculas"><h2>Películas para descubrir</h2><div class="rail" id="movieRail">
+  <div class="poster" data-title="Noche de acción" data-cat="Acción"><span class="tag">ACCIÓN</span><strong>Noche de acción</strong></div>
+  <div class="poster" data-title="Misterio profundo" data-cat="Drama"><span class="tag">DRAMA</span><strong>Misterio profundo</strong></div>
+  <div class="poster" data-title="Risas sin pausa" data-cat="Comedia"><span class="tag">COMEDIA</span><strong>Risas sin pausa</strong></div>
+  <div class="poster" data-title="La última sombra" data-cat="Terror"><span class="tag">TERROR</span><strong>La última sombra</strong></div>
+  <div class="poster" data-title="Código secreto" data-cat="Acción"><span class="tag">ACCIÓN</span><strong>Código secreto</strong></div>
+ </div></div>
+ <div class="section" id="series"><h2>Series destacadas</h2><div class="rail">
+  <div class="poster" data-title="Horizonte" data-cat="Series"><span class="tag">SERIE</span><strong>Horizonte</strong></div>
+  <div class="poster" data-title="Otra oportunidad" data-cat="Series"><span class="tag">SERIE</span><strong>Otra oportunidad</strong></div>
+  <div class="poster" data-title="En el límite" data-cat="Series"><span class="tag">SERIE</span><strong>En el límite</strong></div>
+ </div></div>
+ <div class="notice">Esta es la versión inicial de la interfaz. Los títulos mostrados son ejemplos de diseño; todavía no incluyen películas ni transmisiones reales.</div>
+ <footer>MI CINE · Tu espacio de entretenimiento</footer>
+</main>
+<div class="bottom"><button onclick="location.href='#inicio'"><b>⌂</b>Inicio</button><button onclick="location.href='#peliculas'"><b>▣</b>Películas</button><button onclick="location.href='#series'"><b>▤</b>Series</button><button onclick="showInfo()"><b>♡</b>Mi lista</button></div>
+<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('open')"><div class="dialog"><h3>Mi Cine</h3><p>Esta sección es parte de la maqueta inicial. Para habilitar cuentas, listas personales y reproducción, hace falta conectar un servicio seguro y fuentes de contenido autorizadas.</p><button class="btn primary" onclick="document.getElementById('modal').classList.remove('open')">Entendido</button></div></div>
 <script>
-const $=s=>document.querySelector(s);$('#enter').onclick=()=>{if(!$('#user').value.trim()||!$('#pass').value){alert('Ingresá usuario y contraseña');return}$('#login').classList.add('hidden');$('#catalog').classList.remove('hidden')};document.querySelectorAll('.movie').forEach(x=>x.onclick=()=>{$('#catalog').classList.add('hidden');$('#detail').classList.remove('hidden');$('#title').textContent=x.dataset.title});$('#back').onclick=()=>{$('#detail').classList.add('hidden');$('#catalog').classList.remove('hidden')};if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+function showInfo(){document.getElementById('modal').classList.add('open')}
+function filterTitles(q){q=q.toLowerCase();document.querySelectorAll('.poster').forEach(p=>p.style.display=p.dataset.title.toLowerCase().includes(q)?'flex':'none')}
+function pick(btn,cat){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));btn.classList.add('selected');document.querySelectorAll('.poster').forEach(p=>p.style.display=(cat==='Todas'||p.dataset.cat===cat)?'flex':'none')}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>

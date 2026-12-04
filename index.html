@@ -1,66 +1,196 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="Mi Cine: tu espacio de películas y series.">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Mi Cine</title>
-<style>
-:root{--gold:#e6ad32;--bg:#080808;--panel:#151515;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
-header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;position:sticky;top:0;background:#080808f2;z-index:5;border-bottom:1px solid #242424}
-.brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:1px}.brand img{width:38px;height:38px;object-fit:cover;border-radius:9px}.brand span{color:var(--gold)}
-.actions{display:flex;gap:14px;align-items:center}.iconbtn{background:none;border:0;color:white;font-size:21px;padding:5px}
-nav{display:flex;gap:18px;padding:12px 16px;overflow:auto;white-space:nowrap;background:#0b0b0b}nav a{color:#ddd;text-decoration:none;font-size:13px}nav a.active{color:var(--gold);font-weight:bold}
-.hero{min-height:370px;padding:34px 20px 26px;display:flex;align-items:end;background:linear-gradient(0deg,#080808 0%,#080808bd 38%,#08080812 100%),radial-gradient(ellipse at 70% 25%,#805318 0%,#33200b 28%,#101010 68%);position:relative;overflow:hidden}
-.hero:before{content:"MI CINE";position:absolute;right:-10px;top:35px;font-size:clamp(55px,18vw,130px);font-weight:900;color:#ffffff0a;letter-spacing:-5px}
-.heroContent{position:relative;max-width:520px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:bold}.hero h1{font-size:36px;line-height:1.05;margin:10px 0}.hero p{font-size:14px;line-height:1.5;color:#ddd;max-width:430px}.buttons{display:flex;gap:10px;margin-top:18px}.btn{border:0;border-radius:5px;padding:12px 17px;font-weight:bold;font-size:13px}.primary{background:var(--gold);color:#171008}.secondary{background:#ffffff20;color:#fff;border:1px solid #ffffff35}
-main{padding:8px 0 82px}.section{margin:18px 0 25px}.section h2{font-size:18px;margin:0 16px 12px}.rail{display:flex;gap:11px;overflow-x:auto;padding:0 16px 8px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
-.poster{flex:0 0 128px;height:184px;border-radius:7px;overflow:hidden;position:relative;background:linear-gradient(145deg,#51330d,#171717 65%);border:1px solid #292929;display:flex;align-items:end;padding:10px}.poster:nth-child(3n+2){background:linear-gradient(145deg,#183d4d,#151515 70%)}.poster:nth-child(3n){background:linear-gradient(145deg,#4b1c26,#151515 70%)}.poster strong{font-size:13px;line-height:1.2;text-shadow:0 2px 5px #000}.tag{position:absolute;top:8px;left:8px;background:#e6ad32;color:#111;font-size:9px;font-weight:bold;padding:4px 6px;border-radius:3px}
-.searchWrap{padding:12px 16px}.search{width:100%;background:#181818;border:1px solid #333;border-radius:7px;color:white;padding:13px 14px;font-size:14px;outline:none}.chips{display:flex;gap:8px;overflow:auto;padding:0 16px 6px}.chip{border:1px solid #444;background:#171717;color:#ddd;border-radius:20px;padding:8px 13px;white-space:nowrap;font-size:12px}.chip.selected{background:var(--gold);color:#15100a;border-color:var(--gold);font-weight:bold}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#101010f5;border-top:1px solid #292929;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:6}.bottom button{background:none;border:0;color:#bbb;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}.bottom b{font-size:19px;color:var(--gold)}
-.notice{margin:18px 16px;padding:13px;background:#17130b;border:1px solid #574019;border-radius:7px;color:#e8d4a6;font-size:12px;line-height:1.45}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.dialog{background:#171717;border:1px solid #444;border-radius:12px;padding:22px;max-width:360px;width:100%}.dialog h3{margin-top:0}.dialog p{color:#ccc;font-size:13px;line-height:1.5}.dialog button{margin-top:12px}
-footer{text-align:center;color:#777;font-size:11px;padding:20px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Mi Cine: tu espacio de películas y series.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <title>Mi Cine</title>
+  <style>
+    :root{--bg:#090909;--panel:#171717;--panel2:#202020;--gold:#d6ad55;--gold2:#f0d58d;--muted:#a6a6a6;--red:#b72c2c}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Arial,Helvetica,sans-serif}
+    button,input,select,textarea{font:inherit} button{cursor:pointer}
+    .top{position:sticky;top:0;z-index:5;background:#090909ed;border-bottom:1px solid #292929;padding:13px 4%;display:flex;align-items:center;gap:18px}
+    .brand{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--gold);white-space:nowrap}.brand span{color:white}
+    .nav{display:flex;gap:8px;flex:1;flex-wrap:wrap}.nav button,.ghost{background:transparent;color:#eee;border:1px solid #444;border-radius:20px;padding:8px 13px}
+    .nav button.active,.primary{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+    .userbox{font-size:12px;color:var(--muted);text-align:right}
+    main{max-width:1200px;margin:auto;padding:22px 4% 70px}
+    .hero{min-height:260px;border-radius:18px;padding:28px;display:flex;align-items:end;background:linear-gradient(90deg,#000e,#0004),linear-gradient(135deg,#3b2b12,#151515 60%,#4a3514);border:1px solid #3b321f}
+    .hero h1{font-size:clamp(30px,6vw,54px);margin:0 0 8px}.hero p{color:#ddd;max-width:600px;line-height:1.5}
+    .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px;gap:10px}.sectionhead h2{margin:0;font-size:22px}.muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:16px}
+    .tile{background:var(--panel);border:1px solid #292929;border-radius:12px;overflow:hidden;cursor:pointer;transition:.18s}
+    .tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+    .poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:linear-gradient(145deg,#40351f,#171717);display:block}
+    .tileinfo{padding:10px}.tileinfo strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tileinfo small{color:var(--muted)}
+    .empty{padding:30px;border:1px dashed #555;border-radius:12px;color:var(--muted);text-align:center}
+    .panel{background:var(--panel);border:1px solid #303030;border-radius:14px;padding:18px;margin:16px 0}
+    .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    label{display:block;color:#ccc;font-size:13px;margin-bottom:5px}
+    input,select,textarea{width:100%;padding:12px;border:1px solid #454545;background:#101010;color:#fff;border-radius:8px}
+    textarea{min-height:82px;resize:vertical}.field{min-width:0}.wide{grid-column:1/-1}
+    .primary,.danger{border:0;border-radius:8px;padding:11px 16px}.danger{background:#652323;color:#fff}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+    .tabs button{padding:9px 13px;border-radius:20px;background:#222;color:white;border:1px solid #444}.tabs button.active{background:var(--gold);color:#111}
+    .rowitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #333}
+    .rowitem:last-child{border:0}.rowitem small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+    .status{font-size:11px;padding:4px 8px;border-radius:20px;background:#253d2b;color:#9de0ac}.status.off{background:#4a2525;color:#ffb2b2}
+    .hidden{display:none!important}.center{max-width:460px;margin:8vh auto}.loginbrand{text-align:center;font-size:32px;font-weight:900;color:var(--gold);margin-bottom:18px}
+    .notice{padding:11px 13px;border-radius:8px;background:#272313;color:#f1d68f;margin:12px 0;font-size:13px}
+    .error{background:#3a1d1d;color:#ffb9b9}.success{background:#193222;color:#a9e9b7}
+    .player{width:100%;max-height:65vh;background:#000;border-radius:12px}.detail{display:grid;grid-template-columns:180px 1fr;gap:20px}
+    .detail img{width:100%;border-radius:10px}.footer{text-align:center;color:#777;font-size:12px;padding:28px}
+    @media(max-width:650px){.top{flex-wrap:wrap}.nav{order:3;flex-basis:100%}.userbox{margin-left:auto}.formgrid{grid-template-columns:1fr}.detail{grid-template-columns:110px 1fr}.hero{min-height:220px;padding:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+  </style>
 </head>
 <body>
-<header>
- <div class="brand"><img src="icons/icon-192.png" alt="Logo Mi Cine"><div>MI <span>CINE</span></div></div>
- <div class="actions"><button class="iconbtn" aria-label="Buscar" onclick="document.getElementById('search').focus()">⌕</button><button class="iconbtn" aria-label="Perfil" onclick="showInfo()">●</button></div>
-</header>
-<nav><a class="active" href="#inicio">Inicio</a><a href="#peliculas">Películas</a><a href="#series">Series</a><a href="#categorias">Categorías</a></nav>
-<section class="hero" id="inicio">
- <div class="heroContent"><div class="eyebrow">DESTACADO · MI CINE</div><h1>Tu próxima<br>historia empieza aquí.</h1><p>Explorá películas y series desde un solo lugar. Una experiencia de cine, con estilo propio.</p><div class="buttons"><button class="btn primary" onclick="showInfo()">▶ Explorar</button><button class="btn secondary" onclick="showInfo()">＋ Mi lista</button></div></div>
-</section>
-<main>
- <div class="searchWrap"><input id="search" class="search" placeholder="Buscar películas y series…" oninput="filterTitles(this.value)"></div>
- <div class="section" id="categorias"><h2>Explorá por categoría</h2><div class="chips"><button class="chip selected" onclick="pick(this,'Todas')">Todas</button><button class="chip" onclick="pick(this,'Acción')">Acción</button><button class="chip" onclick="pick(this,'Comedia')">Comedia</button><button class="chip" onclick="pick(this,'Drama')">Drama</button><button class="chip" onclick="pick(this,'Terror')">Terror</button><button class="chip" onclick="pick(this,'Series')">Series</button></div></div>
- <div class="section" id="peliculas"><h2>Películas para descubrir</h2><div class="rail" id="movieRail">
-  <div class="poster" data-title="Noche de acción" data-cat="Acción"><span class="tag">ACCIÓN</span><strong>Noche de acción</strong></div>
-  <div class="poster" data-title="Misterio profundo" data-cat="Drama"><span class="tag">DRAMA</span><strong>Misterio profundo</strong></div>
-  <div class="poster" data-title="Risas sin pausa" data-cat="Comedia"><span class="tag">COMEDIA</span><strong>Risas sin pausa</strong></div>
-  <div class="poster" data-title="La última sombra" data-cat="Terror"><span class="tag">TERROR</span><strong>La última sombra</strong></div>
-  <div class="poster" data-title="Código secreto" data-cat="Acción"><span class="tag">ACCIÓN</span><strong>Código secreto</strong></div>
- </div></div>
- <div class="section" id="series"><h2>Series destacadas</h2><div class="rail">
-  <div class="poster" data-title="Horizonte" data-cat="Series"><span class="tag">SERIE</span><strong>Horizonte</strong></div>
-  <div class="poster" data-title="Otra oportunidad" data-cat="Series"><span class="tag">SERIE</span><strong>Otra oportunidad</strong></div>
-  <div class="poster" data-title="En el límite" data-cat="Series"><span class="tag">SERIE</span><strong>En el límite</strong></div>
- </div></div>
- <div class="notice">Esta es la versión inicial de la interfaz. Los títulos mostrados son ejemplos de diseño; todavía no incluyen películas ni transmisiones reales.</div>
- <footer>MI CINE · Tu espacio de entretenimiento</footer>
-</main>
-<div class="bottom"><button onclick="location.href='#inicio'"><b>⌂</b>Inicio</button><button onclick="location.href='#peliculas'"><b>▣</b>Películas</button><button onclick="location.href='#series'"><b>▤</b>Series</button><button onclick="showInfo()"><b>♡</b>Mi lista</button></div>
-<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('open')"><div class="dialog"><h3>Mi Cine</h3><p>Esta sección es parte de la maqueta inicial. Para habilitar cuentas, listas personales y reproducción, hace falta conectar un servicio seguro y fuentes de contenido autorizadas.</p><button class="btn primary" onclick="document.getElementById('modal').classList.remove('open')">Entendido</button></div></div>
-<script>
-function showInfo(){document.getElementById('modal').classList.add('open')}
-function filterTitles(q){q=q.toLowerCase();document.querySelectorAll('.poster').forEach(p=>p.style.display=p.dataset.title.toLowerCase().includes(q)?'flex':'none')}
-function pick(btn,cat){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));btn.classList.add('selected');document.querySelectorAll('.poster').forEach(p=>p.style.display=(cat==='Todas'||p.dataset.cat===cat)?'flex':'none')}
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
-</script>
-</body></html>
+  <section id="authScreen" class="center panel">
+    <div class="loginbrand">MI CINE</div>
+    <h2 id="authTitle">Ingresar</h2>
+    <div id="authMessage" class="notice hidden"></div>
+    <form id="authForm">
+      <div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" required></div>
+      <div class="field" style="margin-top:12px"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" minlength="6" required></div>
+      <div id="nameWrap" class="field hidden" style="margin-top:12px"><label for="displayName">Nombre</label><input id="displayName" autocomplete="name"></div>
+      <div class="actions"><button class="primary" id="authSubmit" type="submit">Ingresar</button><button class="ghost" id="toggleAuth" type="button">Crear cuenta</button></div>
+    </form>
+    <p class="muted" style="font-size:12px">Tu cuenta es personal. No compartas tu contraseña.</p>
+  </section>
+
+  <div id="appScreen" class="hidden">
+    <header class="top">
+      <div class="brand">MI <span>CINE</span></div>
+      <nav class="nav">
+        <button class="active" data-page="home">Inicio</button>
+        <button data-page="movies">Películas</button>
+        <button data-page="series">Series</button>
+        <button id="adminNav" data-page="admin" class="hidden">Administración</button>
+      </nav>
+      <div class="userbox"><span id="userEmail"></span><br><button id="logout" class="ghost" style="padding:4px 10px;margin-top:5px">Salir</button></div>
+    </header>
+    <main>
+      <section id="homePage">
+        <div class="hero"><div><p style="color:var(--gold2);font-weight:bold;letter-spacing:2px">BIENVENIDO A</p><h1>Tu cine, en un solo lugar.</h1><p>Explorá el catálogo de películas y series disponible en Mi Cine.</p><button class="primary" id="exploreBtn">Explorar catálogo</button></div></div>
+        <div class="sectionhead"><h2>Películas destacadas</h2></div><div id="homeMovies" class="grid"></div>
+        <div class="sectionhead"><h2>Series</h2></div><div id="homeSeries" class="grid"></div>
+      </section>
+      <section id="moviesPage" class="hidden"><div class="sectionhead"><h2>Películas</h2><input id="movieSearch" placeholder="Buscar película..." style="max-width:230px"></div><div id="moviesGrid" class="grid"></div></section>
+      <section id="seriesPage" class="hidden"><div class="sectionhead"><h2>Series</h2><input id="seriesSearch" placeholder="Buscar serie..." style="max-width:230px"></div><div id="seriesGrid" class="grid"></div></section>
+      <section id="adminPage" class="hidden">
+        <div class="sectionhead"><h2>Panel de administración</h2><span class="status">ADMINISTRADOR</span></div>
+        <div class="notice">Desde aquí podés agregar y administrar títulos. Para reproducir contenido, cargá una URL directa de video que tengas derecho a distribuir.</div>
+        <div class="tabs"><button class="active" data-admin-tab="add">Agregar contenido</button><button data-admin-tab="manage">Películas y series</button><button data-admin-tab="users">Usuarios</button></div>
+        <div id="adminAdd" class="panel">
+          <h3>Nuevo título</h3>
+          <form id="contentForm" class="formgrid">
+            <div class="field"><label>Tipo</label><select id="contentType"><option value="peliculas">Película</option><option value="series">Serie</option></select></div>
+            <div class="field"><label>Título</label><input id="contentTitle" required maxlength="100"></div>
+            <div class="field"><label>Año</label><input id="contentYear" type="number" min="1900" max="2100"></div>
+            <div class="field"><label>Género</label><input id="contentGenre" placeholder="Acción, drama..."></div>
+            <div class="field wide"><label>Descripción</label><textarea id="contentDescription"></textarea></div>
+            <div class="field wide"><label>URL de imagen del póster</label><input id="contentPoster" type="url" placeholder="https://..."></div>
+            <div class="field wide"><label>URL directa del video (MP4 compatible)</label><input id="contentVideo" type="url" placeholder="https://..."></div>
+            <div class="wide"><button class="primary" type="submit">Guardar título</button></div>
+          </form>
+        </div>
+        <div id="adminManage" class="panel hidden"><h3>Contenido cargado</h3><div id="manageList"></div></div>
+        <div id="adminUsers" class="panel hidden"><h3>Usuarios registrados</h3><div id="usersList"></div></div>
+      </section>
+      <section id="detailPage" class="hidden"><button class="ghost" id="backBtn">← Volver</button><div id="detailContent" class="panel" style="margin-top:14px"></div></section>
+      <div id="globalMessage" class="notice hidden"></div>
+    </main>
+    <div class="footer">MI CINE · Catálogo personal</div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // Configuración pública de Firebase de tu proyecto Mi Cine.
+    const firebaseConfig = {
+      apiKey: "AIzaSyBMP4Zjr5rigCoP9MtQMUpm-X9HOkxBM58",
+      authDomain: "micine-9003d.firebaseapp.com",
+      projectId: "micine-9003d",
+      storageBucket: "micine-9003d.firebasestorage.app",
+      messagingSenderId: "858695306897",
+      appId: "1:858695306897:web:c660f9a065e70e45ecf930",
+      measurementId: "G-EKZWS08N8W"
+    };
+    const ADMIN_EMAIL = "romanojulio86@gmail.com";
+    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+    let isRegister = false, currentUser = null, isAdmin = false, movies = [], series = [];
+
+    const $ = id => document.getElementById(id);
+    function message(el, text, type="notice"){ el.textContent=text; el.className="notice "+type; el.classList.remove("hidden"); }
+    function clearMessage(el){el.classList.add("hidden");}
+    function safeText(s){return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function poster(item){return item.posterUrl || "data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600"><rect width="100%" height="100%" fill="#292316"/><text x="50%" y="48%" fill="#d6ad55" font-size="34" text-anchor="middle" font-family="Arial">MI CINE</text><text x="50%" y="57%" fill="#aaa" font-size="16" text-anchor="middle">SIN PÓSTER</text></svg>`);}
+    function tile(item,type){return `<article class="tile" data-id="${safeText(item.id)}" data-type="${type}"><img class="poster" src="${safeText(poster(item))}" alt="Póster de ${safeText(item.title)}" loading="lazy" onerror="this.src='${poster({}).replace(/'/g,"%27")}'"><div class="tileinfo"><strong>${safeText(item.title)}</strong><small>${safeText(item.year || "")} ${item.genre ? "· "+safeText(item.genre) : ""}</small></div></article>`;}
+    function renderGrid(target,items,type){$(target).innerHTML=items.length?items.map(x=>tile(x,type)).join(""):'<div class="empty">Todavía no hay títulos cargados.</div>';}
+    async function loadCatalog(){
+      const [m,s]=await Promise.all([getDocs(query(collection(db,"peliculas"),orderBy("creadoEn","desc"))).catch(()=>getDocs(collection(db,"peliculas"))),getDocs(query(collection(db,"series"),orderBy("creadoEn","desc"))).catch(()=>getDocs(collection(db,"series")))]);
+      movies=m.docs.map(d=>({id:d.id,...d.data()})); series=s.docs.map(d=>({id:d.id,...d.data()}));
+      renderGrid("homeMovies",movies.slice(0,6),"peliculas");renderGrid("homeSeries",series.slice(0,6),"series");
+      renderGrid("moviesGrid",movies,"peliculas");renderGrid("seriesGrid",series,"series");
+      renderManage();
+    }
+    function showPage(page){
+      ["home","movies","series","admin","detail"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==page));
+      document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+    }
+    async function ensureProfile(user){
+      const ref=doc(db,"usuarios",user.uid), snap=await getDoc(ref);
+      if(!snap.exists()) await setDoc(ref,{uid:user.uid,email:user.email,nombre:user.displayName||user.email.split("@")[0],activo:true,creadoEn:serverTimestamp()});
+      const fresh=await getDoc(ref);return fresh.data();
+    }
+    async function refreshUsers(){
+      const snap=await getDocs(collection(db,"usuarios"));
+      const list=snap.docs.map(d=>({id:d.id,...d.data()}));
+      $("usersList").innerHTML=list.length?list.map(u=>`<div class="rowitem"><div><strong>${safeText(u.nombre||"Usuario")}</strong><small>${safeText(u.email||u.id)}</small></div><div><span class="status ${u.activo===false?"off":""}">${u.activo===false?"Bloqueado":"Activo"}</span> <button class="ghost userToggle" data-uid="${safeText(u.id)}" data-active="${u.activo===false?"false":"true"}">${u.activo===false?"Habilitar":"Bloquear"}</button></div></div>`).join(""):'<p class="muted">Todavía no hay perfiles de usuarios.</p>';
+      document.querySelectorAll(".userToggle").forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,"usuarios",b.dataset.uid),{activo:b.dataset.active==="false"});await refreshUsers();}catch(e){alert("No se pudo actualizar: "+e.message);}});
+    }
+    function renderManage(){
+      const all=[...movies.map(x=>({...x,type:"peliculas"})),...series.map(x=>({...x,type:"series"}))];
+      $("manageList").innerHTML=all.length?all.map(x=>`<div class="rowitem"><div><strong>${safeText(x.title)}</strong><small>${x.type==="peliculas"?"Película":"Serie"}</small></div><button class="danger deleteTitle" data-id="${safeText(x.id)}" data-type="${x.type}">Eliminar</button></div>`).join(""):'<p class="muted">No hay contenido.</p>';
+      document.querySelectorAll(".deleteTitle").forEach(b=>b.onclick=async()=>{if(!confirm("¿Eliminar este título?"))return;try{await deleteDoc(doc(db,b.dataset.type,b.dataset.id));await loadCatalog();}catch(e){alert("No se pudo eliminar: "+e.message);}});
+    }
+    async function openDetail(id,type){
+      const item=(type==="peliculas"?movies:series).find(x=>x.id===id);if(!item)return;
+      $("detailContent").innerHTML=`<div class="detail"><img src="${safeText(poster(item))}" alt=""><div><h2>${safeText(item.title)}</h2><p class="muted">${safeText(item.year||"")} · ${safeText(item.genre||"")}</p><p>${safeText(item.description||"Sin descripción.")}</p></div></div>${item.videoUrl?`<div style="margin-top:18px"><video class="player" controls playsinline preload="metadata" src="${safeText(item.videoUrl)}"></video></div>`:'<div class="notice" style="margin-top:18px">Este título todavía no tiene un video asociado.</div>'}`;
+      showPage("detail");
+    }
+    document.body.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)openDetail(t.dataset.id,t.dataset.type);});
+    document.querySelectorAll(".nav [data-page]").forEach(b=>b.onclick=()=>{if(b.dataset.page==="admin"&&!isAdmin)return;showPage(b.dataset.page);});
+    $("exploreBtn").onclick=()=>showPage("movies");$("backBtn").onclick=()=>showPage("home");
+    $("toggleAuth").onclick=()=>{isRegister=!isRegister;$("authTitle").textContent=isRegister?"Crear cuenta":"Ingresar";$("authSubmit").textContent=isRegister?"Registrarme":"Ingresar";$("toggleAuth").textContent=isRegister?"Ya tengo cuenta":"Crear cuenta";$("nameWrap").classList.toggle("hidden",!isRegister);$("password").autocomplete=isRegister?"new-password":"current-password";clearMessage($("authMessage"));};
+    $("authForm").onsubmit=async e=>{e.preventDefault();clearMessage($("authMessage"));$("authSubmit").disabled=true;try{
+      const email=$("email").value.trim(),password=$("password").value;
+      if(isRegister){const cred=await createUserWithEmailAndPassword(auth,email,password);await setDoc(doc(db,"usuarios",cred.user.uid),{uid:cred.user.uid,email:cred.user.email,nombre:$("displayName").value.trim()||email.split("@")[0],activo:true,creadoEn:serverTimestamp()});}
+      else await signInWithEmailAndPassword(auth,email,password);
+    }catch(err){message($("authMessage"),friendlyError(err),"error");}finally{$("authSubmit").disabled=false;}};
+    function friendlyError(e){const map={"auth/invalid-credential":"Correo o contraseña incorrectos.","auth/email-already-in-use":"Ese correo ya tiene una cuenta.","auth/weak-password":"La contraseña debe tener al menos 6 caracteres.","auth/invalid-email":"El correo no es válido.","auth/too-many-requests":"Demasiados intentos. Probá más tarde.","permission-denied":"Firebase bloqueó la operación por las reglas de seguridad. Revisá las reglas de Firestore."};return map[e.code]||e.message||"Ocurrió un error.";}
+    $("logout").onclick=()=>signOut(auth);
+    $("contentForm").onsubmit=async e=>{e.preventDefault();try{const type=$("contentType").value;await addDoc(collection(db,type),{title:$("contentTitle").value.trim(),year:Number($("contentYear").value)||null,genre:$("contentGenre").value.trim(),description:$("contentDescription").value.trim(),posterUrl:$("contentPoster").value.trim(),videoUrl:$("contentVideo").value.trim(),creadoEn:serverTimestamp()});e.target.reset();await loadCatalog();message($("globalMessage"),"Título guardado correctamente.","success");}catch(err){message($("globalMessage"),friendlyError(err),"error");}};
+    document.querySelectorAll("[data-admin-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x===b));["add","manage","users"].forEach(k=>$("admin"+k[0].toUpperCase()+k.slice(1)).classList.toggle("hidden",k!==b.dataset.adminTab));if(b.dataset.adminTab==="users")refreshUsers();});
+    $("movieSearch").oninput=()=>renderGrid("moviesGrid",movies.filter(x=>x.title.toLowerCase().includes($("movieSearch").value.toLowerCase())),"peliculas");
+    $("seriesSearch").oninput=()=>renderGrid("seriesGrid",series.filter(x=>x.title.toLowerCase().includes($("seriesSearch").value.toLowerCase())),"series");
+    onAuthStateChanged(auth,async user=>{
+      currentUser=user;
+      if(!user){$("authScreen").classList.remove("hidden");$("appScreen").classList.add("hidden");return;}
+      try{
+        const profile=await ensureProfile(user);
+        isAdmin=user.email===ADMIN_EMAIL && user.emailVerified;
+        if(!isAdmin && profile.activo===false){await signOut(auth);message($("authMessage"),"Tu cuenta está deshabilitada. Contactá al administrador.","error");return;}
+        $("authScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");$("userEmail").textContent=user.email;
+        $("adminNav").classList.toggle("hidden",!isAdmin);
+        await loadCatalog();showPage("home");
+      }catch(err){message($("authMessage"),friendlyError(err),"error");}
+    });
+    if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  </script>
+</body>
+</html>

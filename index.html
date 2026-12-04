@@ -41,7 +41,7 @@
     .hidden{display:none!important}.center{max-width:460px;margin:8vh auto}.loginbrand{text-align:center;font-size:32px;font-weight:900;color:var(--gold);margin-bottom:18px}
     .notice{padding:11px 13px;border-radius:8px;background:#272313;color:#f1d68f;margin:12px 0;font-size:13px}
     .error{background:#3a1d1d;color:#ffb9b9}.success{background:#193222;color:#a9e9b7}
-    .player{width:100%;max-height:65vh;background:#000;border-radius:12px}.detail{display:grid;grid-template-columns:180px 1fr;gap:20px}
+    .player{width:100%;max-height:65vh;background:#000;border-radius:12px}.external-frame{width:100%;height:calc(100vh - 260px);min-height:520px;border:1px solid #3b321f;border-radius:12px;background:#111}.detail{display:grid;grid-template-columns:180px 1fr;gap:20px}
     .detail img{width:100%;border-radius:10px}.footer{text-align:center;color:#777;font-size:12px;padding:28px}
     @media(max-width:650px){.top{flex-wrap:wrap}.nav{order:3;flex-basis:100%}.userbox{margin-left:auto}.formgrid{grid-template-columns:1fr}.detail{grid-template-columns:110px 1fr}.hero{min-height:220px;padding:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
   </style>
@@ -67,6 +67,7 @@
         <button class="active" data-page="home">Inicio</button>
         <button data-page="movies">Películas</button>
         <button data-page="series">Series</button>
+        <button data-page="sololatino">Solo Latino</button>
         <button id="adminNav" data-page="admin" class="hidden">Administración</button>
       </nav>
       <div class="userbox"><span id="userEmail"></span><br><button id="logout" class="ghost" style="padding:4px 10px;margin-top:5px">Salir</button></div>
@@ -79,6 +80,11 @@
       </section>
       <section id="moviesPage" class="hidden"><div class="sectionhead"><h2>Películas</h2><input id="movieSearch" placeholder="Buscar película..." style="max-width:230px"></div><div id="moviesGrid" class="grid"></div></section>
       <section id="seriesPage" class="hidden"><div class="sectionhead"><h2>Series</h2><input id="seriesSearch" placeholder="Buscar serie..." style="max-width:230px"></div><div id="seriesGrid" class="grid"></div></section>
+      <section id="sololatinoPage" class="hidden">
+        <div class="sectionhead"><h2>Solo Latino</h2><a class="ghost" href="https://sololatino.net/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Abrir sitio oficial ↗</a></div>
+        <div class="notice">Esta sección intenta mostrar el sitio de Solo Latino dentro de Mi Cine. Si aparece en blanco o no carga, es posible que el sitio impida la visualización dentro de otras páginas. En ese caso, usá «Abrir sitio oficial».</div>
+        <iframe class="external-frame" src="https://sololatino.net/" title="Solo Latino" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" ></iframe>
+      </section>
       <section id="adminPage" class="hidden">
         <div class="sectionhead"><h2>Panel de administración</h2><span class="status">ADMINISTRADOR</span></div>
         <div class="notice">Desde aquí podés agregar y administrar títulos. Para reproducir contenido, cargá una URL directa de video que tengas derecho a distribuir.</div>
@@ -139,7 +145,7 @@
       renderManage();
     }
     function showPage(page){
-      ["home","movies","series","admin","detail"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==page));
+      ["home","movies","series","sololatino","admin","detail"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==page));
       document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
     }
     async function ensureProfile(user){

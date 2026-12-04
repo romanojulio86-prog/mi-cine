@@ -183,7 +183,8 @@
       if(!user){$("authScreen").classList.remove("hidden");$("appScreen").classList.add("hidden");return;}
       try{
         const profile=await ensureProfile(user);
-        isAdmin=user.email===ADMIN_EMAIL && user.emailVerified;
+        // La cuenta administradora se identifica por el correo exacto.
+        isAdmin=user.email===ADMIN_EMAIL;
         if(!isAdmin && profile.activo===false){await signOut(auth);message($("authMessage"),"Tu cuenta está deshabilitada. Contactá al administrador.","error");return;}
         $("authScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");$("userEmail").textContent=user.email;
         $("adminNav").classList.toggle("hidden",!isAdmin);
